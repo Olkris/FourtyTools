@@ -1,4 +1,4 @@
-VERSION		:= 2026-12-13
+VERSION		:= 2026-12-13b
 
 SELF 		:= $(firstword $(MAKEFILE_LIST))
 WATCH_TASKS	?= compile clear norminette
@@ -9,13 +9,19 @@ FILE		?= $(DIR)/
 SRCS 		?= $(wildcard $(DIR)/*.c)
 TEST_DIR	?=
 
+define PROMPT_TEST_DIR
+TEST_DIR="$(TEST_DIR)"; \
+[ -z "$$TEST_DIR" ] && printf "Testing suite directory: " && read -r TEST_DIR; \
+[ -n "$$TEST_DIR" ]
+endef
+
 CFLAGS 		?= -Wall -Wextra -Werror -g -Wpointer-arith
 NO_COMP 	:= -fsyntax-only
 NULL_COMP 	:= -c -o /dev/null
 MODE 		?= full
 
 
-default: sentinel 
+default: auto 
 
 
 #############
@@ -42,10 +48,11 @@ norminette:
 		printf "%s\n" "$$OUTPUT" | grep -v ": OK!"; \
 		exit 1; \
 	fi
-	
+
 t: test
-test: 
-	make -C $(TEST_DIR) $(patsubst ft_%.c,%,$(notdir $(FILE)))
+test:
+	@$(PROMPT_TEST_DIR) && \
+	make -C "$$TEST_DIR" $(patsubst ft_%.c,%,$(notdir $(FILE)))
 
 
 
@@ -62,7 +69,7 @@ auto:
 ## Grand Test Auto
 at: auto_test
 auto_test:
-	@printf "Testing suite directory: " && read -r TEST_DIR && \
+	@$(PROMPT_TEST_DIR) && \
 	$(MAKE) -f $(SELF) --no-print-directory WATCH_TASKS="compile clear norminette test" TEST_DIR="$$TEST_DIR"
 
 r: review
@@ -93,7 +100,19 @@ update:
 
 h: help
 help:
-	@printf "\033[1;33m$(NAME): '$@' not implemented yet.\033[0m\n"
+	@printf "\033[1;33mAvailable targets:\033[0m\n"
+	@echo
+	@printf "    $(NAME) [a | auto]         : Launches watcher with compile + norminette. (DEFAULT)\n"
+	@printf "    $(NAME) (at| auto_test)    : Launches watcher with compile + morminette + tests.\n"
+	@echo
+	@printf "    $(NAME) (c | compile)      : Compiles with local Makefile if available, dry compile if not.\n"
+	@printf "    $(NAME) (n | norminette)   : Runs norminette.\n"
+	@printf "    $(NAME) (t | test)         : Runs test suite.\n"
+	@echo
+	@printf "    $(NAME) (u | update)       : Fetches the latest version of 42l from GitHub.\n"
+	@printf "    $(NAME) (h | help)         : Prints this help screen.\n"
+	@printf "    $(NAME) (v | version)      : Prints version number.\n"
+	
 
 v: version
 version:
