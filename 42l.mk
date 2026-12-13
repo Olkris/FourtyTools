@@ -1,4 +1,4 @@
-VERSION		:= 2026-12-12c
+VERSION		:= 2026-12-12 color edition
 
 SHELL		:= /bin/bash
 
@@ -114,6 +114,8 @@ help:
 	@printf "    $(NAME) (u | update)       : Fetches the latest version of 42l from GitHub.\n"
 	@printf "    $(NAME) (h | help)         : Prints this help screen.\n"
 	@printf "    $(NAME) (v | version)      : Prints version number.\n"
+	@echo
+	@printf "    $(NAME) colors             : Prints cool color ref sheet. 'color_wide' variant available.\n"
 	
 v: version
 version:
