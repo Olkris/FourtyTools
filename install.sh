@@ -11,4 +11,4 @@ chmod +x "$BIN_DIR/42l"
 cp "$INSTALLER_DIR/42l.sh" "$BIN_DIR/ftl"
 chmod +x "$BIN_DIR/ftl"
 
-printf "\033[1;31m42l installed!\033[0m\n"
+printf "\033[1;32m42l installed!\033[0m\n"
