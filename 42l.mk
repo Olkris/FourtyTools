@@ -1,4 +1,6 @@
-VERSION		:= 2026-12-13b
+VERSION		:= 2026-12-12c
+
+SHELL		:= /bin/bash
 
 SELF 		:= $(firstword $(MAKEFILE_LIST))
 WATCH_TASKS	?= compile clear norminette
@@ -113,9 +115,22 @@ help:
 	@printf "    $(NAME) (h | help)         : Prints this help screen.\n"
 	@printf "    $(NAME) (v | version)      : Prints version number.\n"
 	
-
 v: version
 version:
 	@printf "$(VERSION)"
 
-.PHONY: default  clear  c compile  n norminette  t test  a auto  at auto_test  r review  u update  h help  FORCE
+
+
+#############
+###  FUN  ###
+#############
+
+colors_wide:
+	@for i in {0..255}; do printf "\e[48;5;%sm %03d \e[0m" "$$i" "$$i"; if ((i<16)); then (((i+1)%8==0)) && echo; elif ((i<232)); then (((i-15)%36==0)) && echo; else (((i-231)%36==0)) && echo; fi; ((i==15 || i==231)) && echo; done; true
+
+colors_tall:
+	@for i in {0..255}; do printf "\e[48;5;%sm %03d \e[0m" "$$i" "$$i"; if ((i<16)); then (((i+1)%8==0)) && echo; elif ((i<232)); then (((i-15)%6==0)) && echo; else (((i-231)%8==0)) && echo; fi; ((i==15 || i==231)) && echo; done; true
+
+
+
+.PHONY: default  clear  c compile  n norminette  t test  a auto  at auto_test  r review  u update  h help  colors_wide colors_tall  FORCE
