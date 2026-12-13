@@ -1,4 +1,4 @@
-VERSION		:= 2026-12-12 color errrrrr
+VERSION		:= 2026-12-12 colorful edition
 
 SHELL		:= /bin/bash
 
@@ -92,9 +92,9 @@ u: update
 update:
 	@printf "Current 42l version: $(VERSION)\n"
 	@printf "\033[1;34mFetching latest 42l files from GitHub...\033[0m\n"
-	@curl -fsSL -H "Cache-Control: no-cache" "$(REPO_URL)/42l.mk?t=$(date +%s)" -o "$(SHARE_DIR)/42l.mk"
-	@curl -fsSL -H "Cache-Control: no-cache" "$(REPO_URL)/42l.sh?t=$(date +%s)" -o "$(BIN_DIR)/42l"
-	@curl -fsSL -H "Cache-Control: no-cache" "$(REPO_URL)/42l.sh?t=$(date +%s)" -o "$(BIN_DIR)/ftl"
+	@curl -fsSL "$(REPO_URL)/42l.mk" -o "$(SHARE_DIR)/42l.mk"
+	@curl -fsSL "$(REPO_URL)/42l.sh" -o "$(BIN_DIR)/42l"
+	@curl -fsSL "$(REPO_URL)/42l.sh" -o "$(BIN_DIR)/ftl"
 	@chmod +x "$(HOME)/.local/bin/42l"
 	@chmod +x "$(HOME)/.local/bin/ftl"
 	@printf "\033[1;32mDone!\033[0m\n"
