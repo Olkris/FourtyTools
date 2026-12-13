@@ -1,4 +1,4 @@
-VERSION		:= 2026-12-12
+VERSION		:= 2026-12-13
 
 SELF 		:= $(firstword $(MAKEFILE_LIST))
 WATCH_TASKS	?= compile clear norminette
@@ -75,15 +75,19 @@ review:
 ### EXTRA ###
 #############
 
-REPO_URL := https://raw.githubusercontent.com/Olkris/FourtyTools/main
+REPO_URL 	:= https://raw.githubusercontent.com/Olkris/FourtyTools/refs/heads/main
+SHARE_DIR	:= "$(HOME)/.local/share/42l"
+BIN_DIR		:= "$(HOME)/.local/bin"
 
 u: update
 update:
 	@printf "Current 42l version: $(VERSION)\n"
 	@printf "\033[1;34mFetching latest 42l files from GitHub...\033[0m\n"
-	@curl -fsSL "$(REPO_URL)/42l.mk" -o "$(HOME)/.local/share/42l/42l.mk"
-	@curl -fsSL "$(REPO_URL)/42l.sh" -o "$(HOME)/.local/bin/42l"
+	@curl -fsSL "$(REPO_URL)/42l.mk" -o "$(SHARE_DIR)/42l.mk"
+	@curl -fsSL "$(REPO_URL)/42l.sh" -o "$(BIN_DIR)/42l"
+	@curl -fsSL "$(REPO_URL)/42l.sh" -o "$(BIN_DIR)/ftl"
 	@chmod +x "$(HOME)/.local/bin/42l"
+	@chmod +x "$(HOME)/.local/bin/ftl"
 	@printf "\033[1;32mDone!\033[0m\n"
 	@printf "You are now running on version: " && make -f $(SELF) --no-print-directory version && printf "\n"
 
