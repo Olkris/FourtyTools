@@ -1,7 +1,8 @@
+VERSION		:= 2026-12-12
+
 SELF 		:= $(firstword $(MAKEFILE_LIST))
 WATCH_TASKS	?= compile clear norminette
 NAME		:= 42l
-VERSION		:= 2026-12-13
 
 DIR 		?= .
 FILE		?= $(DIR)/
