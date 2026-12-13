@@ -115,7 +115,7 @@ help:
 	@printf "    $(NAME) (h | help)         : Prints this help screen.\n"
 	@printf "    $(NAME) (v | version)      : Prints version number.\n"
 	@echo
-	@printf "    $(NAME) colors             : Prints cool color ref sheet. 'color_wide' variant available.\n"
+	@printf "    $(NAME) colors             : Prints cool color ref sheet. 'colors_wide' variant available.\n"
 	
 v: version
 version:
@@ -127,11 +127,11 @@ version:
 ###  FUN  ###
 #############
 
+colors:
+	@for i in {0..255}; do printf "\e[48;5;%sm %03d \e[0m" "$$i" "$$i"; if ((i<16)); then (((i+1)%8==0)) && echo; elif ((i<232)); then (((i-15)%6==0)) && echo; else (((i-231)%8==0)) && echo; fi; ((i==15 || i==231)) && echo; done; true
+
 colors_wide:
 	@for i in {0..255}; do printf "\e[48;5;%sm %03d \e[0m" "$$i" "$$i"; if ((i<16)); then (((i+1)%8==0)) && echo; elif ((i<232)); then (((i-15)%36==0)) && echo; else (((i-231)%36==0)) && echo; fi; ((i==15 || i==231)) && echo; done; true
-
-colors_tall:
-	@for i in {0..255}; do printf "\e[48;5;%sm %03d \e[0m" "$$i" "$$i"; if ((i<16)); then (((i+1)%8==0)) && echo; elif ((i<232)); then (((i-15)%6==0)) && echo; else (((i-231)%8==0)) && echo; fi; ((i==15 || i==231)) && echo; done; true
 
 
 
