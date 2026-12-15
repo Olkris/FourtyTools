@@ -84,20 +84,18 @@ review:
 ### EXTRA ###
 #############
 
-REPO_URL 	:= https://raw.githubusercontent.com/Olkris/FourtyTools/refs/heads/main
-SHARE_DIR	:= "$(HOME)/.local/share/42l"
-BIN_DIR		:= "$(HOME)/.local/bin"
+REPO_ARCHIVE	:= https://raw.githubusercontent.com/Olkris/FourtyTools/archive/refs/heads/main.tar.gz
+ARCHIVE_ROOT	:= 
 
 u: update
 update:
 	@printf "Current 42l version: $(VERSION)\n"
 	@printf "\033[1;34mFetching latest 42l files from GitHub...\033[0m\n"
-	@curl -fsSL "$(REPO_URL)/42l.mk" -o "$(SHARE_DIR)/42l.mk"
-	@curl -fsSL "$(REPO_URL)/42l.sh" -o "$(BIN_DIR)/42l"
-	@curl -fsSL "$(REPO_URL)/42l.sh" -o "$(BIN_DIR)/ftl"
-	@chmod +x "$(HOME)/.local/bin/42l"
-	@chmod +x "$(HOME)/.local/bin/ftl"
-	@printf "\033[1;32mDone!\033[0m\n"
+	@set -e; \
+	TMP_DIR=$$(mktemp -d); \
+	trap 'rm -rf "$$TMP_DIR"' EXIT; \
+	curl -fsSL "$(REPO_ARCHIVE)" | tar -xz -C "$$TMP_DIR"; \
+	cd "$$TMP_DIR/$(ARCHIVE_ROOT)" && ./install.sh
 	@printf "You are now running on version: " && make -f $(SELF) --no-print-directory version && printf "\n"
 
 h: help
