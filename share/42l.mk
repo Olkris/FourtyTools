@@ -1,4 +1,4 @@
-VERSION		:= 2026-12-12 colorful edition
+VERSION		:= 2026-12-15
 
 SHELL		:= /bin/bash
 
@@ -84,8 +84,8 @@ review:
 ### EXTRA ###
 #############
 
-REPO_ARCHIVE	:= https://raw.githubusercontent.com/Olkris/FourtyTools/archive/refs/heads/main.tar.gz
-ARCHIVE_ROOT	:= 
+REPO_ARCHIVE	:= https://github.com/Olkris/FourtyTools/archive/refs/heads/main.tar.gz
+ARCHIVE_ROOT	:= FourtyTools-main
 
 u: update
 update:
