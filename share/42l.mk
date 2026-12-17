@@ -64,7 +64,7 @@ test:
 
 a: auto
 auto:
-	@inotifywait . -mr -e close_write -e moved_to --include '\.(c|h)$$' | while read -r DIR EVENT FILE; do \
+	@inotifywait . -mre close_write --include '\.(c|h)$$' | while read -r DIR EVENT FILE; do \
 		clear && make -f $(SELF) --no-print-directory $(WATCH_TASKS) DIR="$$DIR" FILE="$$DIR$$FILE"; \
 	done
 
