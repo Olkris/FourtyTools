@@ -1,8 +1,9 @@
 # FourtyTools
 
-A set of useful tools for cutting on the repetitive boilerplate of working at School 42.
-E.g. git clone, moving directories, checking norminette, uncommenting main, compiling with flags, etc. etc.
+A set of tools for cutting on repetitive boilerplate when coding.
+
+## Current features
+- Watcher that trigger make and linter on file save
 
 ## Planned features
-- Auto updater
-- Own main replacer
+- Code testing features
